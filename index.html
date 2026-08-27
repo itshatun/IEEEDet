@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>المحقق البياني | IEEE TU</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="ambient ambient-1"></div>
+<div class="ambient ambient-2"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <img src="ieee-tu-logo.png" alt="IEEE TU Student Branch">
+  </div>
+  <div class="event-tag">DATA DETECTIVE</div>
+</header>
+
+<main>
+  <section id="startScreen" class="screen active">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">IEEE TU × DATA SKILLS</span>
+        <h1>المحقق<br><em>البياني</em></h1>
+        <p>اختبر قدرتك على قراءة البيانات، اختيار الرسم المناسب، وتحويل الأرقام إلى قرار واضح.</p>
+        <button class="primary-btn" onclick="startGame()">ابدأ التحقيق <span>←</span></button>
+        <div class="mini-stats">
+          <div><b>6</b><span>قضايا</span></div>
+          <div><b>3</b><span>مهارات</span></div>
+          <div><b>100%</b><span>تركيز</span></div>
+        </div>
+      </div>
+      <div class="case-preview">
+        <div class="scanner-line"></div>
+        <div class="magnifier">⌕</div>
+        <div class="case-number">CASE<br><strong>09—11</strong></div>
+        <h3>ملف القضية</h3>
+        <p>بيانات، خيارات، وقرار نهائي.<br>هل تستطيع كشف الإجابة؟</p>
+        <div class="evidence-row"><span>01</span><i></i><span>DATA</span></div>
+        <div class="evidence-row"><span>02</span><i></i><span>CHART</span></div>
+        <div class="evidence-row"><span>03</span><i></i><span>DECISION</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gameScreen" class="screen">
+    <div class="game-head">
+      <div>
+        <span class="eyebrow" id="category">التحليل</span>
+        <h2 id="questionTitle">السؤال</h2>
+      </div>
+      <div class="score-box"><span>النقاط</span><strong id="score">0</strong></div>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-meta"><span id="progressText">القضية 1 من 6</span><span id="percent">17%</span></div>
+      <div class="progress"><div id="progressBar"></div></div>
+    </div>
+
+    <div id="dataEvidence" class="data-evidence">
+      <div class="evidence-head">
+        <div>
+          <span class="eyebrow">EVIDENCE · تسجيل الأنشطة</span>
+          <h3>بيانات التسجيل</h3>
+        </div>
+        <span class="evidence-note">الدليل المتاح</span>
+      </div>
+      <div class="activity-grid">
+        <div class="activity-item"><span>السبت</span><strong>18</strong></div>
+        <div class="activity-item"><span>الأحد</span><strong>27</strong></div>
+        <div class="activity-item"><span>الاثنين</span><strong>22</strong></div>
+        <div class="activity-item highlight"><span>الثلاثاء</span><strong>33</strong></div>
+      </div>
+      <div class="chart">
+        <div class="bar-col"><b>18</b><i style="height:54%"></i><span>السبت</span></div>
+        <div class="bar-col"><b>27</b><i style="height:82%"></i><span>الأحد</span></div>
+        <div class="bar-col"><b>22</b><i style="height:67%"></i><span>الاثنين</span></div>
+        <div class="bar-col highlight"><b>33</b><i style="height:100%"></i><span>الثلاثاء</span></div>
+      </div>
+    </div>
+
+    <div class="question-card">
+      <div class="question-index" id="qIndex">01</div>
+      <div class="question-icon" id="qIcon">?</div>
+      <p id="questionText"></p>
+      <div id="answers" class="answers"></div>
+      <div id="feedback" class="feedback"></div>
+      <button id="nextBtn" class="next-btn" onclick="nextQuestion()" disabled>القضية التالية <span>←</span></button>
+    </div>
+  </section>
+
+  <section id="resultScreen" class="screen">
+    <div class="result-card">
+      <div class="result-icon">✓</div>
+      <span class="eyebrow">CASE CLOSED</span>
+      <h2>أغلقت القضية!</h2>
+      <p id="resultMessage"></p>
+      <div class="final-score"><strong id="finalScore">0</strong><span>/ 6</span></div>
+      <div class="result-line"></div>
+      <button class="primary-btn" onclick="restartGame()">إعادة التحقيق <span>↻</span></button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>Institute of Electrical and Electronics Engineers · Taif University</span>
+  <span>@IEEE__TU</span>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
